@@ -1,20 +1,18 @@
 {
- "ejecuciones": 2,
+ "ejecuciones": 3,
  "ultima": {
   "user": "6414-806",
-  "cmd": "history",
+  "cmd": "sudo cat .plan",
   "salida": [
    [
     [
-     "    1  ",
-     "#79746D"
-    ],
+     "6414-806 is not in the sudoers file.  This incident will be reported.",
+     "#F0A9A0"
+    ]
+   ],
+   [
     [
-     "whoami",
-     "#EAE2D4"
-    ],
-    [
-     "  # 6414-806",
+     "# reported. see the incident log below. (1 so far)",
      "#79746D"
     ]
    ]
@@ -28,7 +26,13 @@
   {
    "user": "6414-806",
    "cmd": "history"
+  },
+  {
+   "user": "6414-806",
+   "cmd": "sudo cat .plan"
   }
  ],
- "incidentes": []
+ "incidentes": [
+  "6414-806"
+ ]
 }
