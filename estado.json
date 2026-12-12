@@ -1,18 +1,60 @@
 {
- "ejecuciones": 3,
+ "ejecuciones": 4,
  "ultima": {
   "user": "6414-806",
-  "cmd": "sudo cat .plan",
+  "cmd": "ls -la",
   "salida": [
    [
     [
-     "6414-806 is not in the sudoers file.  This incident will be reported.",
-     "#F0A9A0"
+     "d---------  ",
+     "#79746D"
+    ],
+    [
+     ".",
+     "#C1BAAE"
     ]
    ],
    [
     [
-     "# reported. see the incident log below. (1 so far)",
+     "----------  ",
+     "#79746D"
+    ],
+    [
+     ".plan",
+     "#C1BAAE"
+    ]
+   ],
+   [
+    [
+     "drwxr-xr-x  ",
+     "#79746D"
+    ],
+    [
+     "kyros-software/",
+     "#ADE5B7"
+    ]
+   ],
+   [
+    [
+     "-rw-r--r--  ",
+     "#79746D"
+    ],
+    [
+     "perfil.svg",
+     "#C1BAAE"
+    ],
+    [
+     "   (look inside it)",
+     "#79746D"
+    ]
+   ],
+   [
+    [
+     "??????????  ",
+     "#79746D"
+    ],
+    [
+     "▒▒▒▒▒▒▒",
      "#79746D"
     ]
    ]
@@ -30,6 +72,10 @@
   {
    "user": "6414-806",
    "cmd": "sudo cat .plan"
+  },
+  {
+   "user": "6414-806",
+   "cmd": "ls -la"
   }
  ],
  "incidentes": [
