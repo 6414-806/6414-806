@@ -37,7 +37,7 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 shell.py > "$RUNNER_TEMP/comentario.md"
-            git add estado.json perfil.svg README.md
+            git add -A -- estado.json README.md 'perfil*.svg'
             git commit -q -m "sh: #$NUMERO"
             if git push -q origin HEAD:main; then
               ok=1; break

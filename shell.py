@@ -246,6 +246,10 @@ def svg(e: dict) -> str:
 
 
 # ---------------------------------------------------------------- README
+def nombre_svg(e: dict) -> str:
+    return f"perfil-{e['ejecuciones']}.svg"
+
+
 def enlace(cmd: str) -> str:
     titulo = quote(f"sh: {cmd}")
     cuerpo = quote("Just hit **Submit new issue**. The terminal on the profile answers in "
@@ -263,7 +267,7 @@ def readme(e: dict) -> str:
     else:
         log = "<i>nobody yet.</i>"
     return f"""<p align="center">
-  <img src="perfil.svg?v={e['ejecuciones']}" alt="$ whoami → 6414-806" width="700">
+  <img src="{nombre_svg(e)}" alt="$ whoami → 6414-806" width="700">
 </p>
 
 <p align="center">{botones}</p>
@@ -295,7 +299,12 @@ def main() -> int:
                       f"{sanear_comentario(texto) if mostrado == '▒▒▒' else texto}\n```\n"
                       f"Now look at https://github.com/{DUENO} (it may take a minute to refresh).")
         guardar(e)
-    (RAIZ / "perfil.svg").write_text(svg(e), encoding="utf-8")
+    # Un nombre por versión: /raw/main/<f> redirige a raw.githubusercontent.com
+    # SIN la query y con max-age=300, así que «?v=N» no rompe la caché; un
+    # nombre nuevo sí. Se borra la versión anterior.
+    for viejo in RAIZ.glob("perfil*.svg"):
+        viejo.unlink()
+    (RAIZ / nombre_svg(e)).write_text(svg(e), encoding="utf-8")
     (RAIZ / "README.md").write_text(readme(e), encoding="utf-8")
     if comentario:
         print(comentario)
