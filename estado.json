@@ -1,18 +1,20 @@
 {
- "ejecuciones": 1,
+ "ejecuciones": 2,
  "ultima": {
   "user": "6414-806",
-  "cmd": "whoami",
+  "cmd": "history",
   "salida": [
    [
     [
-     "6414-806",
-     "#F6D99B"
-    ]
-   ],
-   [
+     "    1  ",
+     "#79746D"
+    ],
     [
-     "(you asked.)",
+     "whoami",
+     "#EAE2D4"
+    ],
+    [
+     "  # 6414-806",
      "#79746D"
     ]
    ]
@@ -22,6 +24,10 @@
   {
    "user": "6414-806",
    "cmd": "whoami"
+  },
+  {
+   "user": "6414-806",
+   "cmd": "history"
   }
  ],
  "incidentes": []
