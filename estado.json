@@ -1,61 +1,13 @@
 {
- "ejecuciones": 4,
+ "ejecuciones": 5,
  "ultima": {
   "user": "6414-806",
-  "cmd": "ls -la",
+  "cmd": "uptime",
   "salida": [
    [
     [
-     "d---------  ",
-     "#79746D"
-    ],
-    [
-     ".",
+     "up 0 days, 0:48, 4 visitors typed something",
      "#C1BAAE"
-    ]
-   ],
-   [
-    [
-     "----------  ",
-     "#79746D"
-    ],
-    [
-     ".plan",
-     "#C1BAAE"
-    ]
-   ],
-   [
-    [
-     "drwxr-xr-x  ",
-     "#79746D"
-    ],
-    [
-     "kyros-software/",
-     "#ADE5B7"
-    ]
-   ],
-   [
-    [
-     "-rw-r--r--  ",
-     "#79746D"
-    ],
-    [
-     "perfil.svg",
-     "#C1BAAE"
-    ],
-    [
-     "   (look inside it)",
-     "#79746D"
-    ]
-   ],
-   [
-    [
-     "??????????  ",
-     "#79746D"
-    ],
-    [
-     "▒▒▒▒▒▒▒",
-     "#79746D"
     ]
    ]
   ]
@@ -76,6 +28,10 @@
   {
    "user": "6414-806",
    "cmd": "ls -la"
+  },
+  {
+   "user": "6414-806",
+   "cmd": "uptime"
   }
  ],
  "incidentes": [
