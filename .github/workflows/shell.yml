@@ -1,0 +1,52 @@
+# La shell falsa: un issue «sh: <comando>» -> shell.py -> commit + comentario + cierre.
+#
+# Seguridad: el título y el login del issue son entrada hostil. Entran SOLO por
+# env: y nunca se interpolan con ${{ }} dentro de un run:. shell.py no ejecuta
+# nada: busca el comando en una tabla fija.
+name: shell
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sh:
+    if: startsWith(github.event.issue.title, 'sh:') && github.event.issue.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TITULO: ${{ github.event.issue.title }}
+      VISITANTE: ${{ github.event.issue.user.login }}
+      NUMERO: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: ejecutar y publicar
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Varios issues a la vez: si el push choca, se parte del estado nuevo y se repite.
+          for intento in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 shell.py > "$RUNNER_TEMP/comentario.md"
+            git add estado.json perfil.svg README.md
+            git commit -q -m "sh: #$NUMERO"
+            if git push -q origin HEAD:main; then
+              ok=1; break
+            fi
+            sleep $(( RANDOM % 5 + intento ))
+          done
+          test "${ok:-0}" = 1
+
+      - name: responder y cerrar
+        run: |
+          gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/comentario.md"
+          gh issue close "$NUMERO" --reason completed
