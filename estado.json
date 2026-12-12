@@ -1,6 +1,28 @@
 {
- "ejecuciones": 0,
- "ultima": null,
- "historia": [],
+ "ejecuciones": 1,
+ "ultima": {
+  "user": "6414-806",
+  "cmd": "whoami",
+  "salida": [
+   [
+    [
+     "6414-806",
+     "#F6D99B"
+    ]
+   ],
+   [
+    [
+     "(you asked.)",
+     "#79746D"
+    ]
+   ]
+  ]
+ },
+ "historia": [
+  {
+   "user": "6414-806",
+   "cmd": "whoami"
+  }
+ ],
  "incidentes": []
 }
